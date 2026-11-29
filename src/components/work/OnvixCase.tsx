@@ -10,7 +10,8 @@ const onvix: ProjectMeta = {
   problem:
     "Every module had to be tenant-aware, secure by default and operable by staff, with six developers shipping into one codebase. I owned the frontend architecture that made that possible.",
   meta: [
-    { label: "Role", value: "Frontend Lead" },
+    { label: "Role", value: "Senior Software Engineer, Frontend Lead" },
+    { label: "Scope", value: "Frontend and backend" },
     { label: "Team", value: "6 developers" },
     { label: "Period", value: "Feb to Nov 2026" },
     { label: "Company", value: "Zentech Softech" },

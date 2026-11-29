@@ -10,7 +10,7 @@ const rolevance: ProjectMeta = {
   problem:
     "A rep's first attempt at a new product pitch shouldn't be in front of a doctor. Rolevance gives them a safe place to practise, and gives managers visibility into who has.",
   meta: [
-    { label: "Role", value: "Senior Software Engineer" },
+    { label: "Role", value: "Frontend Lead" },
     { label: "Framework", value: "Next.js" },
     { label: "Period", value: "2026" },
     { label: "Company", value: "Zentech Softech" },

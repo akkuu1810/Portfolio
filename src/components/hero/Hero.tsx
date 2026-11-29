@@ -20,7 +20,7 @@ export function Hero() {
             <HeroMap />
           </div>
           <figcaption className="mt-[var(--space-sm)] flex flex-wrap items-baseline sm:justify-end gap-x-[var(--space-md)] gap-y-[var(--space-2xs)] text-sm text-muted">
-            <span>Most recently: Frontend Lead on ONVIX, a multi-tenant Backend-as-a-Service platform.</span>
+            <span>Most recently: Senior Software Engineer and Frontend Lead on ONVIX, a multi-tenant Backend-as-a-Service platform.</span>
             <a href="#onvix" className="link text-ink-2">
               Open the interactive map
             </a>
@@ -60,7 +60,7 @@ export function Hero() {
 }
 
 const figures = [
-  { value: "Frontend Lead", label: "of a six-engineer team on a multi-tenant BaaS" },
+  { value: "Frontend Lead", label: "on ONVIX and Rolevance" },
   { value: "10+", label: "end-to-end auth flows shipped" },
   { value: "100", label: "Lighthouse accessibility on Bandel" },
   { value: "3.5+ yrs", label: "of production React, Next.js and Angular" },

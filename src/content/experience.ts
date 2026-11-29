@@ -14,10 +14,10 @@ export const experience: Role[] = [
     period: "Feb to Nov 2026",
     location: "Ahmedabad, India",
     summary:
-      "Frontend Lead on a six-engineer team building a multi-tenant BaaS, owning frontend architecture, code reviews, and the auth and admin surface.",
+      "Senior Software Engineer and Frontend Lead on a six-engineer team building a multi-tenant BaaS, across the frontend architecture, the Node.js APIs, code reviews, and the auth and admin surface. Frontend Lead on Rolevance.",
     projects: [
-      { name: "ONVIX", href: "#onvix", note: "Frontend Lead" },
-      { name: "Rolevance", href: "#rolevance", note: "Senior Software Engineer" },
+      { name: "ONVIX", href: "#onvix", note: "Senior Software Engineer, Frontend Lead" },
+      { name: "Rolevance", href: "#rolevance", note: "Frontend Lead" },
     ],
   },
   {

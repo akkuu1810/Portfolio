@@ -75,7 +75,7 @@ export function ArchitectureMap() {
                 <span className="block text-base font-semibold">{core.name}</span>
                 <span className="block text-[0.8125rem] text-ink-2">{core.tagline}, with the API layer and middleware</span>
               </span>
-              <span className="shrink-0 rounded-[2px] border border-ink px-2 py-1 text-xs font-medium whitespace-nowrap text-ink">I led this</span>
+              <span className="shrink-0 rounded-[2px] border border-ink px-2 py-1 text-xs font-medium whitespace-nowrap text-ink">I architected this</span>
             </span>
           </NodeButton>
 

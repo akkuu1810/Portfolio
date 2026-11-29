@@ -5,8 +5,8 @@ import { BandelCase } from "./BandelCase";
 import { CompactCases } from "./CompactCases";
 
 const index = [
-  { id: "onvix", name: "ONVIX", kind: "Multi-tenant Backend-as-a-Service", role: "Frontend Lead", company: "Zentech Softech", here: "Four working views" },
-  { id: "rolevance", name: "Rolevance", kind: "AI-powered pharmaceutical sales practice", role: "Senior Software Engineer", company: "Zentech Softech", here: "A practice session" },
+  { id: "onvix", name: "ONVIX", kind: "Multi-tenant Backend-as-a-Service", role: "Senior Software Engineer and Frontend Lead", company: "Zentech Softech", here: "Four working views" },
+  { id: "rolevance", name: "Rolevance", kind: "AI-powered pharmaceutical sales practice", role: "Frontend Lead", company: "Zentech Softech", here: "A practice session" },
   { id: "bandel", name: "Bandel", kind: "Auto-parts e-commerce", role: "Frontend architecture", company: "Gateway Group", here: "The storefront, keyboard first" },
   { id: "autodap", name: "AutoDap", kind: "Vehicle and parts data-as-a-service", role: "React modules, API and SQL tuning", company: "Gateway Group", here: "The data pipeline" },
   { id: "dismanto", name: "Dismanto", kind: "Car dismantling platform", role: "Angular frontend lead", company: "Gateway Group", here: "The admin, as a wireframe" },

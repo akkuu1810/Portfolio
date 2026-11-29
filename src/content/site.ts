@@ -12,7 +12,7 @@ export const site = {
   location: "Ahmedabad, India",
   url: "https://akkuu1810.github.io/Portfolio",
   description:
-    "Senior Software Engineer with 3.5+ years building production React and Next.js applications. Frontend Lead on ONVIX, a multi-tenant Backend-as-a-Service platform.",
+    "Senior Software Engineer with 3.5+ years building production React and Next.js applications, most recently Frontend Lead on ONVIX, a multi-tenant Backend-as-a-Service platform (frontend and Node.js backend), and on Rolevance.",
   email: "kshatriyaakanksha22@gmail.com",
   links: {
     linkedin: "https://www.linkedin.com/in/akanksha-kshatriya-230183219/",
