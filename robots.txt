@@ -1,0 +1,4 @@
+User-Agent: *
+Allow: /
+
+Sitemap: https://akkuu1810.github.io/Portfolio/sitemap.xml
