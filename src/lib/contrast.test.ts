@@ -48,3 +48,34 @@ describe("design tokens", () => {
     });
   }
 });
+
+describe("oklch", () => {
+  it("parses oklch() to sRGB", () => {
+    expect(parseColor("oklch(100% 0 0)")).toEqual([255, 255, 255]);
+    expect(parseColor("oklch(0% 0 0)")).toEqual([0, 0, 0]);
+    expect(parseColor("oklch(0.5 0 0)")).toEqual([99, 99, 99]);
+  });
+});
+
+// Guards the Studio palette in globals.css / tokens.css: every text pair passes AA.
+describe("studio tokens", () => {
+  const pairs: Record<string, [string, string][]> = {
+    light: [
+      ["oklch(16% 0.032 250)", "oklch(97.2% 0.006 215)"],
+      ["oklch(34% 0.022 245)", "oklch(97.2% 0.006 215)"],
+      ["oklch(49% 0.018 240)", "oklch(99% 0.004 215)"],
+      ["oklch(16% 0.032 250)", "oklch(68% 0.172 50)"],
+    ],
+    dark: [
+      ["oklch(94% 0.008 215)", "oklch(17% 0.014 215)"],
+      ["oklch(82% 0.012 220)", "oklch(17% 0.014 215)"],
+      ["oklch(70% 0.014 228)", "oklch(20% 0.015 215)"],
+      ["oklch(16% 0.032 250)", "oklch(75% 0.14 50)"],
+    ],
+  };
+  for (const [theme, list] of Object.entries(pairs)) {
+    it.each(list)(`${theme}: %s on %s passes AA`, (fg, bg) => {
+      expect(contrastRatio(fg, bg)!).toBeGreaterThanOrEqual(4.5);
+    });
+  }
+});

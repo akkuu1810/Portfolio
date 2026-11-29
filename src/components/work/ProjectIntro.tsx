@@ -11,38 +11,45 @@ export type ProjectMeta = {
   outcomes?: { value: string; label: string }[];
 };
 
-/** Compact case-study header: context in a scannable grid, not paragraphs. */
+/** A case opens: the name large, what it is and why it was hard, then its facts as a ruled set. */
 export function ProjectIntro({ p }: { p: ProjectMeta }) {
   return (
-    <div className="grid gap-8 lg:grid-cols-[1.1fr_1fr] lg:gap-12" data-reveal>
-      <div>
-        <p className="eyebrow">
-          <span className="text-accent">{p.index}</span> · {p.kind}
-        </p>
-        <h3 id={`${p.name.toLowerCase()}-title`} className="mt-3 text-3xl font-semibold tracking-[-0.035em] sm:text-4xl">{p.name}</h3>
-        <p className="mt-3 text-lg text-fg/90 text-pretty sm:text-xl">{p.headline}</p>
-        <p className="mt-3 text-[15px] text-muted text-pretty">{p.problem}</p>
-        <div className="mt-5 flex flex-wrap gap-1.5">
+    <div className="grid gap-[var(--space-xl)] lg:grid-cols-12 lg:gap-[var(--gap-columns)]" data-reveal>
+      <div className="lg:col-span-7">
+        <h3
+          id={`${p.name.toLowerCase()}-title`}
+          className="max-w-none text-[length:var(--text-section)] leading-[1.02] tracking-[var(--tracking-display)]"
+        >
+          {p.name}
+        </h3>
+        <p className="lead mt-[var(--space-md)] text-ink">{p.headline}</p>
+        <p className="mt-[var(--space-md)] max-w-[60ch] text-ink-2">{p.problem}</p>
+        <ul className="mt-[var(--space-lg)] flex flex-wrap gap-[var(--space-xs)]" aria-label={`${p.name} stack`}>
           {p.stack.map((s) => (
-            <Tag key={s}>{s}</Tag>
+            <li key={s}>
+              <Tag>{s}</Tag>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
-      <div className="flex flex-col gap-4">
-        <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line">
-          {p.meta.map((m) => (
-            <div key={m.label} className="bg-surface px-4 py-3">
-              <dt className="font-mono text-[11px] text-faint">{m.label}</dt>
-              <dd className="mt-0.5 text-sm font-medium">{m.value}</dd>
+      <div className="flex flex-col gap-[var(--space-xl)] lg:col-span-4 lg:col-start-9">
+        <dl className="set">
+          {[{ label: "Product", value: p.kind }, ...p.meta].map((m) => (
+            <div key={m.label} className="grid grid-cols-[7.5rem_1fr] gap-[var(--space-md)] py-[var(--space-sm)]">
+              <dt className="text-sm text-muted">{m.label}</dt>
+              <dd className="m-0 font-medium text-ink">{m.value}</dd>
             </div>
           ))}
         </dl>
         {p.outcomes ? (
-          <dl className="grid grid-cols-3 gap-3">
-            {p.outcomes.map((o) => (
-              <div key={o.label} className="flex flex-col rounded-xl border border-line px-3 py-3">
-                <dt className="order-2 mt-1 text-[11.5px] leading-snug text-muted">{o.label}</dt>
-                <dd className="order-1 text-xl font-semibold tracking-tight text-accent">{o.value}</dd>
+          <dl className="grid grid-cols-3">
+            {p.outcomes.map((o, i) => (
+              <div
+                key={o.label}
+                className={i === 0 ? "flex flex-col pr-[var(--space-md)]" : "flex flex-col border-l border-rule px-[var(--space-md)] last:pr-0"}
+              >
+                <dt className="order-2 mt-[var(--space-xs)] text-[0.8125rem] leading-snug text-muted">{o.label}</dt>
+                <dd className="order-1 m-0 font-display text-[length:var(--text-2xl)] leading-none tabular-nums text-ink">{o.value}</dd>
               </div>
             ))}
           </dl>

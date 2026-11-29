@@ -21,7 +21,7 @@ export const stack: StackLayer[] = [
     blurb: "Rendering, routing, app structure",
     items: [
       { name: "React 19", usedIn: ["onvix", "rolevance", "bandel", "autodap"] },
-      { name: "Next.js 15 · App Router", usedIn: ["onvix", "rolevance"] },
+      { name: "Next.js 15, App Router", usedIn: ["onvix", "rolevance"] },
       { name: "TypeScript", usedIn: ["onvix", "rolevance", "dismanto"] },
       { name: "Angular", usedIn: ["dismanto"] },
     ],
@@ -64,9 +64,9 @@ export const stack: StackLayer[] = [
     blurb: "Enough backend to own features end to end",
     items: [
       { name: "Node.js", usedIn: ["onvix", "autodap", "dismanto"] },
-      { name: "SQL · stored procedures", usedIn: ["autodap", "dismanto"] },
-      { name: "Turso · Bunny.net SQL", usedIn: ["onvix"] },
-      { name: "DigitalOcean · AWS", usedIn: ["onvix"] },
+      { name: "SQL stored procedures", usedIn: ["autodap", "dismanto"] },
+      { name: "Turso, Bunny.net SQL", usedIn: ["onvix"] },
+      { name: "DigitalOcean, AWS", usedIn: ["onvix"] },
       { name: "Nx monorepo", usedIn: ["dismanto"] },
     ],
   },

@@ -3,33 +3,39 @@ import { cn } from "@/lib/cn";
 
 type SectionProps = {
   id: string;
-  index: string;
-  eyebrow: string;
   title: ReactNode;
   intro?: ReactNode;
   children: ReactNode;
   className?: string;
+  /** "split": the head on the left, its line on the right. "stacked": the line under the head. */
+  head?: "split" | "stacked";
+  /** Block padding: one of the three section gaps, so neighbouring seams differ. */
+  space?: "s" | "m" | "l";
 };
 
-/** Page section with a numbered mono eyebrow and a consistent heading scale. */
-export function Section({ id, index, eyebrow, title, intro, children, className }: SectionProps) {
+const spaceClass = { s: "py-[var(--section-gap-s)]", m: "py-[var(--section-gap)]", l: "py-[var(--section-gap-l)]" };
+
+/** A page section: the heading announces itself, then the body. No label above it. */
+export function Section({ id, title, intro, children, className, head = "split", space = "m" }: SectionProps) {
   const headingId = `${id}-heading`;
   return (
-    <section id={id} aria-labelledby={headingId} className={cn("py-20 sm:py-28", className)}>
+    <section id={id} aria-labelledby={headingId} className={cn(spaceClass[space], className)}>
       <div className="container-page">
-        <header className="mb-10 max-w-3xl sm:mb-14" data-reveal>
-          <p className="eyebrow flex items-center gap-3">
-            <span className="text-accent">{index}</span>
-            <span aria-hidden className="h-px w-8 bg-line-strong" />
-            {eyebrow}
-          </p>
-          <h2
-            id={headingId}
-            className="mt-4 text-3xl font-semibold tracking-[-0.03em] text-balance sm:text-[2.75rem] sm:leading-[1.08]"
-          >
+        <header
+          className={cn(
+            "mb-[var(--space-2xl)] grid gap-[var(--space-md)]",
+            head === "split" && "lg:grid-cols-12 lg:items-end lg:gap-[var(--gap-columns)]",
+          )}
+          data-reveal
+        >
+          <h2 id={headingId} className={cn(head === "split" && "lg:col-span-6")}>
             {title}
           </h2>
-          {intro ? <p className="mt-4 text-base text-muted text-pretty sm:text-lg">{intro}</p> : null}
+          {intro ? (
+            <p className={cn("text-ink-2", head === "split" ? "lg:col-span-5 lg:col-start-8" : "lead max-w-[60ch]")}>
+              {intro}
+            </p>
+          ) : null}
         </header>
         {children}
       </div>

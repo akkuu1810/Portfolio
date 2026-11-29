@@ -12,25 +12,21 @@ type DemoFrameProps = {
 };
 
 /**
- * Window chrome around an interactive demo. Every demo is labelled as an
- * illustrative recreation so mock data is never mistaken for client data.
+ * A printed sheet around an interactive demo, crop-marked at its corners.
+ * Every demo is labelled as an illustrative recreation so mock data is never
+ * mistaken for client data.
  */
 export function DemoFrame({ title, hint, toolbar, children, className, bodyClassName }: DemoFrameProps) {
   return (
-    <figure className={cn("card overflow-hidden", className)}>
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-line bg-surface-2/60 px-4 py-2.5">
-        <span aria-hidden className="flex gap-1.5">
-          <span className="size-2.5 rounded-full bg-line-strong" />
-          <span className="size-2.5 rounded-full bg-line-strong" />
-          <span className="size-2.5 rounded-full bg-line-strong" />
-        </span>
-        <figcaption className="font-mono text-xs text-muted">{title}</figcaption>
-        {toolbar ? <div className="ml-auto flex flex-wrap items-center gap-2">{toolbar}</div> : null}
+    <figure className={cn("crop crop--sheet sheet m-0", className)}>
+      <div className="flex flex-wrap items-center gap-x-[var(--space-md)] gap-y-[var(--space-xs)] border-b border-rule px-[var(--space-md)] py-[var(--space-sm)]">
+        <figcaption className="text-sm font-medium text-ink">{title}</figcaption>
+        {toolbar ? <div className="ml-auto flex flex-wrap items-center gap-[var(--space-xs)]">{toolbar}</div> : null}
       </div>
-      <div className={cn("relative", bodyClassName)}>{children}</div>
-      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line px-4 py-2 font-mono text-[11px] text-faint">
+      <div className={cn("relative overflow-hidden", bodyClassName)}>{children}</div>
+      <div className="flex flex-wrap items-center justify-between gap-[var(--space-xs)] border-t border-rule px-[var(--space-md)] py-[var(--space-xs)] text-[0.8125rem] text-muted">
         <span>{hint}</span>
-        <span>Illustrative recreation · no client code or data</span>
+        <span>Illustrative recreation, no client code or data</span>
       </div>
     </figure>
   );

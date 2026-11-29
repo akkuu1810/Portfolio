@@ -40,7 +40,7 @@ export function Tabs({ items, label, className }: { items: TabItem[]; label: str
         role="tablist"
         aria-label={label}
         onKeyDown={onKeyDown}
-        className="-mx-1 flex gap-1 overflow-x-auto px-1 pb-px [scrollbar-width:none]"
+        className="flex gap-[var(--space-lg)] overflow-x-auto border-b border-rule [scrollbar-width:none]"
       >
         {items.map((item, i) => {
           const selected = i === active;
@@ -58,18 +58,17 @@ export function Tabs({ items, label, className }: { items: TabItem[]; label: str
               tabIndex={selected ? 0 : -1}
               onClick={() => setActive(i)}
               className={cn(
-                "relative shrink-0 rounded-lg px-3 py-2 font-mono text-xs whitespace-nowrap transition-colors sm:text-[13px]",
-                selected ? "bg-surface-2 text-fg" : "text-muted hover:text-fg",
+                "relative inline-flex min-h-12 shrink-0 items-center text-[0.9375rem] whitespace-nowrap transition-colors duration-[var(--dur-short)]",
+                selected ? "font-medium text-ink" : "text-muted hover:text-ink active:text-ink-2",
               )}
             >
-              <span className="mr-1.5 text-faint">{String(i + 1).padStart(2, "0")}</span>
               {item.label}
-              {selected ? <span aria-hidden className="absolute inset-x-3 -bottom-px h-0.5 rounded bg-accent" /> : null}
+              {selected ? <span aria-hidden className="absolute inset-x-0 -bottom-px h-0.5 bg-ink" /> : null}
             </button>
           );
         })}
       </div>
-      <div className="mt-5">
+      <div className="mt-[var(--space-xl)]">
         {items.map((item, i) => (
           <div
             key={item.id}
@@ -78,7 +77,7 @@ export function Tabs({ items, label, className }: { items: TabItem[]; label: str
             aria-labelledby={`${base}-tab-${item.id}`}
             hidden={i !== active}
             tabIndex={0}
-            className="fade-up focus-visible:outline-offset-8"
+            className="fade-up focus-visible:outline-offset-[var(--space-lg)]"
           >
             {i === active ? item.content : null}
           </div>

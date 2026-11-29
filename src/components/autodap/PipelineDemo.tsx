@@ -14,7 +14,7 @@ const stages = [
   { id: "sql", label: "SQL", sub: "stored procedures", color: "var(--c-db)" },
 ] as const;
 
-/** Relative durations: "after" is ~30% faster — the measured outcome. */
+/** Relative durations: "after" is ~30% faster, the measured outcome. */
 const duration: Record<Mode, number> = { before: 2000, after: 1400 };
 
 export function PipelineDemo() {
@@ -35,7 +35,7 @@ export function PipelineDemo() {
   };
 
   return (
-    <DemoFrame title="autodap — data retrieval path" hint="Send a request before and after the optimisation">
+    <DemoFrame title="AutoDap data retrieval path" hint="Send a request before and after the optimisation">
       <div className="p-4 sm:p-6">
         <div className="flex flex-wrap items-center gap-3">
           <Segmented
@@ -56,7 +56,7 @@ export function PipelineDemo() {
             type="button"
             onClick={send}
             disabled={running}
-            className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-fg px-3 text-xs font-medium text-bg disabled:opacity-50"
+            className="inline-flex h-9 items-center gap-1.5 rounded-[2px] bg-ink px-3 text-sm font-medium text-paper hover:bg-ink-2 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-55"
           >
             <Icon name="bolt" size={13} /> {running ? "Fetching…" : "Send request"}
           </button>
@@ -64,13 +64,13 @@ export function PipelineDemo() {
 
         {/* Pipeline */}
         <div className="relative mt-6">
-          <div aria-hidden className="absolute top-1/2 right-[8%] left-[8%] h-px -translate-y-1/2 bg-line-strong" />
+          <div aria-hidden className="absolute top-1/2 right-[8%] left-[8%] h-px -translate-y-1/2 bg-ink/40" />
           {running ? (
             <span
               aria-hidden
               key={`${mode}-${String(running)}`}
-              className="absolute top-1/2 size-2.5 -translate-y-1/2 rounded-full bg-accent shadow-[0_0_12px_var(--accent)]"
-              style={{ animation: `travel ${duration[mode]}ms ease-in-out both` }}
+              className="absolute top-1/2 right-[8%] left-[8%] h-0.5 origin-left -translate-y-1/2 bg-accent"
+              style={{ animation: `grow-x ${duration[mode]}ms var(--ease-in-out) both` }}
             />
           ) : null}
           <ol className="relative grid grid-cols-3 gap-3">
@@ -78,15 +78,15 @@ export function PipelineDemo() {
               <li key={s.id} className="flex justify-center">
                 <span
                   className={cn(
-                    "w-full max-w-[150px] rounded-xl border bg-surface px-3 py-3 text-center",
-                    s.id === "sql" && mode === "after" ? "border-db" : "border-line",
+                    "w-full max-w-[150px] rounded-[3px] border bg-paper-hi px-3 py-3 text-center",
+                    s.id === "sql" && mode === "after" ? "border-db" : "border-ink/40",
                   )}
                 >
-                  <span className="mx-auto mb-1.5 block size-1.5 rounded-full" style={{ background: s.color }} />
+                  <span aria-hidden className="mx-auto mb-1.5 block size-2" style={{ background: s.color }} />
                   <span className="block text-xs font-semibold sm:text-sm">{s.label}</span>
-                  <span className="block text-[10.5px] text-faint">{s.sub}</span>
+                  <span className="block text-xs text-muted">{s.sub}</span>
                   {s.id === "sql" && mode === "after" ? (
-                    <span className="mt-1 block font-mono text-[9.5px] text-db">optimised</span>
+                    <span className="mt-1 block text-[11px] font-medium text-db">Optimised</span>
                   ) : null}
                 </span>
               </li>
@@ -98,18 +98,18 @@ export function PipelineDemo() {
         <dl className="mt-7 space-y-3">
           {(["before", "after"] as const).map((m) => (
             <div key={m} className="grid grid-cols-[64px_1fr_44px] items-center gap-3">
-              <dt className="font-mono text-[11px] text-faint">{m}</dt>
-              <dd className="h-2.5 overflow-hidden rounded-full bg-surface-3">
+              <dt className="text-sm text-ink-2">{m === "after" ? "After" : "Before"}</dt>
+              <dd className="m-0 h-2.5 overflow-hidden bg-paper-3">
                 <span
-                  className={cn("block h-full rounded-full transition-[width] duration-700", m === "after" ? "bg-db" : "bg-faint")}
-                  style={{ width: runs[m] ? `${(duration[m] / duration.before) * 100}%` : "0%" }}
+                  className={cn("block h-full w-full origin-left transition-transform duration-[var(--dur-long)] ease-[var(--ease-out)]", m === "after" ? "bg-db" : "bg-muted")}
+                  style={{ transform: `scaleX(${runs[m] ? duration[m] / duration.before : 0})` }}
                 />
               </dd>
-              <dd className="text-right font-mono text-[11px] text-muted">{runs[m] ? (m === "after" ? "−30%" : "base") : "—"}</dd>
+              <dd className="m-0 text-right text-sm tabular-nums text-ink-2">{runs[m] ? (m === "after" ? "−30%" : "base") : ""}</dd>
             </div>
           ))}
         </dl>
-        <p className="mt-4 text-xs text-muted" aria-live="polite">
+        <p className="mt-4 text-sm text-ink-2" aria-live="polite">
           {runs.before && runs.after
             ? "Same request, ~30% faster data retrieval after tuning the Node.js endpoints and SQL stored procedures."
             : "Run both versions to compare. Timings are relative; ~30% is the measured improvement."}

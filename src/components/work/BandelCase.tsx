@@ -6,7 +6,7 @@ const bandel: ProjectMeta = {
   index: "03",
   name: "Bandel",
   kind: "Auto-parts e-commerce",
-  headline: "A storefront architected from scratch — fully keyboard-accessible, screen-reader friendly, with dark mode.",
+  headline: "A storefront architected from scratch: fully keyboard-accessible, screen-reader friendly, with dark mode.",
   problem:
     "Parts catalogues are dense: filters, part numbers, prices, carts. The goal was a mobile-first store anyone could use, including people who never touch a mouse.",
   meta: [
@@ -26,23 +26,21 @@ const themeFlow = [
 
 export function BandelCase() {
   return (
-    <article id="bandel" aria-labelledby="bandel-title" className="cv-auto scroll-mt-24">
+    <article id="bandel" aria-labelledby="bandel-title" className="cv-auto">
       <ProjectIntro p={bandel} />
-      <div className="mt-10 grid gap-6 lg:grid-cols-[1fr_300px]" data-reveal>
-        <LazyDemo name="storefront" />
-        <div className="flex flex-col gap-6">
+      <div className="mt-[var(--space-2xl)] grid gap-[var(--space-2xl)] lg:grid-cols-12 lg:gap-[var(--gap-columns)]" data-reveal>
+        <div className="lg:col-span-8">
+          <LazyDemo name="storefront" />
+        </div>
+        <div className="flex flex-col gap-[var(--space-2xl)] lg:col-span-4">
           <LighthousePanel />
-          <div className="card p-5">
-            <p className="eyebrow">How dark mode is wired</p>
-            <ol className="mt-4 space-y-0">
-              {themeFlow.map((s, i) => (
-                <li key={s.k} className="relative pl-6">
-                  {i < themeFlow.length - 1 ? (
-                    <span aria-hidden className="absolute top-4 left-[5px] h-full w-px bg-line-strong" />
-                  ) : null}
-                  <span aria-hidden className="absolute top-1.5 left-0 size-[11px] rounded-full border-2 border-accent bg-bg" />
-                  <p className="font-mono text-xs text-fg">{s.k}</p>
-                  <p className="pb-4 text-xs text-muted">{s.v}</p>
+          <div>
+            <h4 className="font-display text-[length:var(--text-title)] leading-tight text-ink">How dark mode is wired</h4>
+            <ol className="set mt-[var(--space-md)]">
+              {themeFlow.map((s) => (
+                <li key={s.k} className="py-[var(--space-sm)]">
+                  <p className="font-mono text-sm text-ink">{s.k}</p>
+                  <p className="text-sm text-ink-2">{s.v}</p>
                 </li>
               ))}
             </ol>

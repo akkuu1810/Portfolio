@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useSyncExternalStore } from "react";
 import { Icon } from "@/components/ui/Icon";
@@ -8,7 +8,7 @@ export type Theme = "light" | "dark";
 const listeners = new Set<() => void>();
 
 function readTheme(): Theme {
-  return document.documentElement.dataset.theme === "light" ? "light" : "dark";
+  return document.documentElement.dataset.theme === "dark" ? "dark" : "light";
 }
 
 export function setTheme(theme: Theme) {
@@ -19,7 +19,7 @@ export function setTheme(theme: Theme) {
   try {
     localStorage.setItem("theme", theme);
   } catch {
-    /* storage unavailable (private mode) — theme still applies for this visit */
+    /* storage unavailable (private mode): theme still applies for this visit */
   }
   listeners.forEach((l) => l());
   requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove("theme-switching")));
@@ -34,7 +34,7 @@ export function subscribeTheme(cb: () => void) {
 
 /** Subscribe to the document theme (set before hydration by the inline script). */
 export function useTheme(): Theme {
-  return useSyncExternalStore(subscribeTheme, readTheme, () => "dark");
+  return useSyncExternalStore(subscribeTheme, readTheme, () => "light");
 }
 
 export function ThemeToggle() {
@@ -46,7 +46,7 @@ export function ThemeToggle() {
       onClick={() => setTheme(next)}
       aria-label={`Switch to ${next} theme`}
       title={`Switch to ${next} theme`}
-      className="grid size-9 place-items-center rounded-lg border border-line text-muted transition-colors hover:border-line-strong hover:text-fg"
+      className="grid size-11 place-items-center rounded-[2px] border border-rule text-ink-2 transition-colors duration-[var(--dur-short)] hover:bg-paper-2 hover:text-ink active:bg-paper-3"
     >
       <Icon name={theme === "dark" ? "sun" : "moon"} size={16} />
     </button>

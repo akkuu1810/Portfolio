@@ -1,6 +1,6 @@
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { Hero } from "@/components/hero/Hero";
+import { Hero, Figures } from "@/components/hero/Hero";
 import { Work } from "@/components/work/Work";
 import { Approach } from "@/components/approach/Approach";
 import { StackMap } from "@/components/stack/StackMap";
@@ -13,13 +13,14 @@ export default function Home() {
     <>
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-lg focus:bg-fg focus:px-4 focus:py-2 focus:text-sm focus:text-bg"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-[2px] focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:text-paper"
       >
         Skip to content
       </a>
       <Header />
       <main id="main">
         <Hero />
+        <Figures />
         <Work />
         <Approach />
         <StackMap />

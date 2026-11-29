@@ -35,7 +35,7 @@ const tree: Node = {
             { name: "BandelCase", kind: "server", children: [{ name: "StorefrontLab", kind: "client", note: "lazy chunk" }] },
           ],
         },
-        { name: "Approach · Stack · Experience", kind: "server", note: "content from /content" },
+        { name: "Approach, Stack, Experience", kind: "server", note: "content from /content" },
       ],
     },
   ],
@@ -56,18 +56,18 @@ function TreeNode({ node, depth }: { node: Node; depth: number }) {
       <button
         type="button"
         onClick={() => hasKids && setOpen((o) => !o)}
-        className={cn("flex w-full items-center gap-2 rounded px-1.5 py-1 text-left hover:bg-surface-2", !hasKids && "cursor-default")}
+        className={cn("flex min-h-7 w-full items-center gap-2 rounded-[2px] px-1.5 py-1 text-left hover:bg-paper-3 active:bg-paper-3", !hasKids && "cursor-default")}
         tabIndex={hasKids ? 0 : -1}
       >
-        <span className="w-3 text-faint">{hasKids ? (open ? "▾" : "▸") : ""}</span>
-        <span className="truncate text-fg">{node.name}</span>
-        <span className="shrink-0 rounded px-1 text-[9px]" style={{ color: style.color, background: `color-mix(in oklab, ${style.color} 14%, transparent)` }}>
+        <span className="w-3 text-muted">{hasKids ? (open ? "▾" : "▸") : ""}</span>
+        <span className="truncate text-ink">{node.name}</span>
+        <span className="shrink-0 rounded-[2px] px-1 font-sans text-[11px]" style={{ color: style.color, background: `color-mix(in oklab, ${style.color} 14%, transparent)` }}>
           {style.label}
         </span>
-        {node.note ? <span className="hidden truncate text-faint sm:inline">— {node.note}</span> : null}
+        {node.note ? <span className="hidden truncate font-sans text-muted sm:inline">{node.note}</span> : null}
       </button>
       {hasKids && open ? (
-        <ul role="group" className="ml-3 border-l border-line pl-2">
+        <ul role="group" className="ml-3 border-l border-rule pl-2">
           {node.children!.map((c) => (
             <TreeNode key={c.name} node={c} depth={depth + 1} />
           ))}
@@ -79,7 +79,7 @@ function TreeNode({ node, depth }: { node: Node; depth: number }) {
 
 export function ComponentTree() {
   return (
-    <ul role="tree" aria-label="This site's component tree" className="font-mono text-[11.5px]">
+    <ul role="tree" aria-label="This site's component tree" className="font-mono text-[0.8125rem]">
       <TreeNode node={tree} depth={0} />
     </ul>
   );

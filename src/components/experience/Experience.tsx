@@ -1,38 +1,33 @@
 import { Section } from "@/components/ui/Section";
 import { education, experience } from "@/content/experience";
 
+/** The record as ruled rows: when and where on the left, the role and what it held on the right. */
 export function Experience() {
   return (
-    <Section id="experience" className="cv-auto" index="04" eyebrow="Experience" title="From Angular intern to frontend lead in under four years.">
-      <ol className="relative">
-        {experience.map((role, i) => (
-          <li key={role.company} className="relative grid gap-2 pb-12 pl-8 sm:grid-cols-[200px_1fr] sm:gap-8 sm:pl-0" data-reveal>
-            {/* rail */}
-            <span aria-hidden className="absolute top-2 bottom-0 left-[5px] w-px bg-line sm:left-[211px]" />
-            <span
-              aria-hidden
-              className="absolute top-1.5 left-0 size-[11px] rounded-full border-2 bg-bg sm:left-[206px]"
-              style={{ borderColor: i === 0 ? "var(--accent)" : "var(--border-strong)" }}
-            />
-            <div className="sm:pr-10 sm:text-right">
-              <p className="font-mono text-xs text-faint">{role.period}</p>
-              <p className="mt-1 text-xs text-faint">{role.location}</p>
+    <Section
+      id="experience"
+      className="cv-auto bg-paper-2"
+      space="s"
+      title="From Angular intern to frontend lead in under four years."
+    >
+      <ol className="set">
+        {experience.map((role) => (
+          <li key={role.company} className="grid gap-[var(--space-sm)] py-[var(--space-xl)] lg:grid-cols-12 lg:gap-[var(--gap-columns)]" data-reveal>
+            <div className="lg:col-span-3">
+              <p className="font-medium text-ink">{role.period}</p>
+              <p className="text-sm text-muted">{role.location}</p>
             </div>
-            <div className="sm:pl-10">
-              <h3 className="text-lg font-semibold tracking-tight">
-                {role.title} <span className="text-muted">· {role.company}</span>
-              </h3>
-              <p className="mt-1.5 max-w-2xl text-[15px] text-muted">{role.summary}</p>
+            <div className="lg:col-span-9">
+              <h3>{role.title}</h3>
+              <p className="mt-[var(--space-2xs)] text-ink-2">{role.company}</p>
+              <p className="mt-[var(--space-sm)] max-w-[65ch] text-ink-2">{role.summary}</p>
               {role.projects ? (
-                <ul className="mt-4 flex flex-wrap gap-2">
+                <ul className="mt-[var(--space-md)] flex flex-wrap gap-x-[var(--space-lg)] gap-y-[var(--space-xs)]">
                   {role.projects.map((p) => (
                     <li key={p.name}>
-                      <a
-                        href={p.href}
-                        className="group inline-flex items-center gap-2 rounded-lg border border-line bg-surface px-3 py-1.5 text-sm transition-colors hover:border-accent"
-                      >
-                        <span className="font-medium">{p.name}</span>
-                        <span className="text-xs text-faint group-hover:text-muted">{p.note}</span>
+                      <a href={p.href} className="link inline-flex min-h-11 items-baseline gap-[var(--space-xs)]">
+                        <span className="font-medium text-ink">{p.name}</span>
+                        <span className="text-sm text-muted">{p.note}</span>
                       </a>
                     </li>
                   ))}
@@ -41,14 +36,12 @@ export function Experience() {
             </div>
           </li>
         ))}
-        <li className="relative grid gap-2 pl-8 sm:grid-cols-[200px_1fr] sm:gap-8 sm:pl-0" data-reveal>
-          <span aria-hidden className="absolute top-1.5 left-0 size-[11px] rounded-full border-2 border-line-strong bg-bg sm:left-[206px]" />
-          <p className="font-mono text-xs text-faint sm:pr-10 sm:text-right">{education.period}</p>
-          <div className="sm:pl-10">
-            <h3 className="text-lg font-semibold tracking-tight">
-              {education.degree} <span className="text-muted">· {education.school}</span>
-            </h3>
-            <p className="mt-1 text-sm text-muted">{education.detail}</p>
+        <li className="grid gap-[var(--space-sm)] py-[var(--space-xl)] lg:grid-cols-12 lg:gap-[var(--gap-columns)]" data-reveal>
+          <p className="font-medium text-ink lg:col-span-3">{education.period}</p>
+          <div className="lg:col-span-9">
+            <h3>{education.degree}</h3>
+            <p className="mt-[var(--space-2xs)] text-ink-2">{education.school}</p>
+            <p className="mt-[var(--space-xs)] text-sm text-muted">{education.detail}</p>
           </div>
         </li>
       </ol>

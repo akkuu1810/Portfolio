@@ -29,7 +29,7 @@ export type AuthStep = {
   screen: Screen;
   /** Network call made while this step runs, if any. */
   request?: { method: "GET" | "POST"; path: string; status: number; note?: string };
-  /** Which actor performs the step — drives the colour in the sequence view. */
+  /** Which actor performs the step; drives the colour in the sequence view. */
   actor: "user" | "client" | "server" | "provider" | "browser";
 };
 
@@ -141,7 +141,7 @@ export function buildFlow(method: AuthMethod, opts: FlowOptions): AuthStep[] {
           {
             id: "providers",
             title: `Continue with ${opts.provider}`,
-            detail: "Google, Facebook, GitHub and LINE — auth providers are managed from the admin console.",
+            detail: "Google, Facebook, GitHub and LINE: auth providers are managed from the admin console.",
             screen: "providers",
             actor: "user",
             request: { method: "POST", path: "/api/auth/sign-in/social", status: 200, note: `provider: ${opts.provider.toLowerCase()}` },
@@ -171,7 +171,7 @@ export function buildFlow(method: AuthMethod, opts: FlowOptions): AuthStep[] {
         {
           id: "passkey",
           title: "Choose passkey",
-          detail: "No password at all — the client asks the server for a WebAuthn challenge.",
+          detail: "No password at all: the client asks the server for a WebAuthn challenge.",
           screen: "passkey",
           actor: "user",
           request: { method: "GET", path: "/api/auth/passkey/generate-authenticate-options", status: 200 },
@@ -208,7 +208,7 @@ export function buildFlow(method: AuthMethod, opts: FlowOptions): AuthStep[] {
         {
           id: "inbox",
           title: "Reset link emailed",
-          detail: "Reset email goes out from a template — email templates are managed in the admin console.",
+          detail: "Reset email goes out from a template; email templates are managed in the admin console.",
           screen: "inbox",
           actor: "server",
         },

@@ -2,106 +2,91 @@ import { site } from "@/content/site";
 import { Icon } from "@/components/ui/Icon";
 import { HeroMap } from "./HeroMap";
 
-const proof = [
-  { value: "Frontend Lead", label: "6-engineer team · multi-tenant BaaS" },
-  { value: "10+", label: "end-to-end auth flows shipped" },
-  { value: "100", label: "Lighthouse accessibility · Bandel" },
-  { value: "3.5+ yrs", label: "production React, Next.js, Angular" },
-];
-
+/**
+ * Poster hero on the proof ground: the ONVIX map across the top of the sheet,
+ * the name low and left, the one line and the actions low and right.
+ */
 export function Hero() {
   return (
-    <section id="top" aria-labelledby="hero-heading" className="relative overflow-hidden">
-      <div aria-hidden className="bg-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_70%_60%_at_70%_30%,black,transparent)]" />
-      <div className="container-page relative grid items-center gap-12 pt-14 pb-20 sm:pt-20 lg:grid-cols-[1.15fr_1fr] lg:gap-8 lg:pt-24 lg:pb-28">
-        <div>
-          <p className="eyebrow flex flex-wrap items-center gap-x-3 gap-y-2">
-            <span className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-2.5 py-1 normal-case tracking-normal text-muted">
-              <span className="relative flex size-2">
-                <span className="absolute inset-0 rounded-full bg-ok opacity-60 motion-reduce:hidden [.motion-ready_&]:animate-ping" />
-                <span className="relative size-2 rounded-full bg-ok" />
-              </span>
-              Open to senior roles
-            </span>
-            <span>{site.location}</span>
-          </p>
+    <section
+      id="top"
+      aria-labelledby="hero-heading"
+      className="relative -mt-[var(--nav-h)] flex flex-col pt-[var(--nav-h)] sm:min-h-[100svh]"
+    >
+      <div aria-hidden className="proof pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,black_80%,transparent)]" />
+      <div className="container-page relative flex flex-1 flex-col justify-between gap-[var(--space-xl)] pt-[var(--space-xl)] pb-[var(--space-2xl)]">
+        <figure className="m-0">
+          <div className="hidden sm:block">
+            <HeroMap />
+          </div>
+          <figcaption className="mt-[var(--space-sm)] flex flex-wrap items-baseline sm:justify-end gap-x-[var(--space-md)] gap-y-[var(--space-2xs)] text-sm text-muted">
+            <span>Most recently: Frontend Lead on ONVIX, a multi-tenant Backend-as-a-Service platform.</span>
+            <a href="#onvix" className="link text-ink-2">
+              Open the interactive map
+            </a>
+          </figcaption>
+        </figure>
 
+        <div className="grid items-end gap-[var(--space-lg)] lg:grid-cols-12 lg:gap-[var(--gap-columns)]">
           <h1
             id="hero-heading"
-            className="mt-6 text-[2.5rem] leading-[1.02] font-semibold tracking-[-0.045em] text-balance sm:text-6xl lg:text-[4.25rem]"
+            className="max-w-none text-[clamp(3rem,6.2vw+0.5rem,6rem)] leading-[0.98] lg:col-span-6"
           >
-            <span className="block text-[0.4em] leading-tight font-medium tracking-[-0.02em] text-muted">
-              {site.name} <span className="text-faint">·</span> {site.title}
-            </span>
-            <span className="mt-3 block">
-              I architect and lead complex <span className="text-accent">React &amp; Next.js</span> products.
-            </span>
+            {site.name}
           </h1>
-
-          <p className="mt-6 max-w-xl text-base text-muted text-pretty sm:text-lg">
-            Most recently Frontend Lead on ONVIX, a multi-tenant Backend-as-a-Service platform — owning the
-            architecture, the auth system and the admin console. Scroll down and click around: the work is
-            shown, not described.
-          </p>
-
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <a
-              href="#work"
-              className="inline-flex h-11 items-center gap-2 rounded-xl bg-fg px-5 text-sm font-medium text-bg transition-opacity hover:opacity-90"
-            >
-              Explore the work
-              <Icon name="arrowDown" size={16} />
-            </a>
-            <a
-              href={site.links.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex h-11 items-center gap-2 rounded-xl border border-line px-4 text-sm font-medium transition-colors hover:border-line-strong"
-            >
-              <Icon name="linkedin" size={16} />
-              LinkedIn
-            </a>
-            <a
-              href={site.links.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex h-11 items-center gap-2 rounded-xl border border-line px-4 text-sm font-medium transition-colors hover:border-line-strong"
-            >
-              <Icon name="github" size={16} />
-              GitHub
-            </a>
-          </div>
-        </div>
-
-        <div className="relative mx-auto w-full max-w-[480px] lg:max-w-none">
-          <div className="card relative p-5 sm:p-6">
-            <div className="mb-2 flex items-center justify-between font-mono text-[11px] text-faint">
-              <span>onvix / architecture</span>
-              <span className="flex items-center gap-1.5">
-                <span className="size-1.5 rounded-full bg-ok" /> live preview
-              </span>
+          <div className="lg:col-span-6 lg:pb-[var(--space-xs)] xl:col-span-5 xl:col-start-8">
+            <p className="lead text-ink-2">
+              {site.title} who architects and leads React and Next.js products.
+            </p>
+            <div className="mt-[var(--space-lg)] flex flex-wrap items-center gap-[var(--space-sm)]">
+              <a href="#work" className="btn btn--primary">
+                Explore the work
+                <Icon name="arrowDown" size={16} />
+              </a>
+              <a href={site.links.linkedin} target="_blank" rel="noopener noreferrer" className="btn">
+                <Icon name="linkedin" size={16} />
+                LinkedIn
+              </a>
+              <a href={site.links.github} target="_blank" rel="noopener noreferrer" className="btn">
+                <Icon name="github" size={16} />
+                GitHub
+              </a>
             </div>
-            <HeroMap />
-            <a
-              href="#onvix"
-              className="mt-1 inline-flex items-center gap-1.5 font-mono text-xs text-accent hover:underline"
-            >
-              Open the interactive version <Icon name="arrowRight" size={13} />
-            </a>
           </div>
         </div>
       </div>
+    </section>
+  );
+}
 
-      <div className="container-page relative pb-16">
-        <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line lg:grid-cols-4">
-          {proof.map((p) => (
-            <div key={p.label} className="flex flex-col bg-bg px-5 py-5 sm:px-6">
-              <dt className="order-2 mt-1 text-[13px] leading-snug text-muted">{p.label}</dt>
-              <dd className="order-1 text-xl font-semibold tracking-tight sm:text-2xl">{p.value}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
+const figures = [
+  { value: "Frontend Lead", label: "of a six-engineer team on a multi-tenant BaaS" },
+  { value: "10+", label: "end-to-end auth flows shipped" },
+  { value: "100", label: "Lighthouse accessibility on Bandel" },
+  { value: "3.5+ yrs", label: "of production React, Next.js and Angular" },
+];
+
+/** The four facts a hiring manager asks first, set as figures under the poster. */
+export function Figures() {
+  return (
+    <section aria-label="At a glance" className="border-y border-rule bg-paper-2 py-[var(--space-2xl)]">
+      <dl className="container-page grid grid-cols-2 gap-y-[var(--space-xl)] lg:grid-cols-4">
+        {figures.map((f, i) => (
+          <div
+            key={f.label}
+            className={
+              i % 2 === 0
+                ? "flex flex-col pr-[var(--space-lg)] lg:border-l lg:border-rule lg:px-[var(--space-lg)] lg:first:border-l-0 lg:first:pl-0"
+                : "flex flex-col border-l border-rule px-[var(--space-lg)]"
+            }
+          >
+            <dt className="order-2 mt-[var(--space-xs)] text-sm text-ink-2">{f.label}</dt>
+            <dd className="order-1 m-0 font-display text-[length:clamp(1.75rem,3vw+1rem,var(--text-3xl))] leading-[1.05] tabular-nums text-ink lg:whitespace-nowrap">
+              {f.value}
+            </dd>
+          </div>
+        ))}
+      </dl>
     </section>
   );
 }

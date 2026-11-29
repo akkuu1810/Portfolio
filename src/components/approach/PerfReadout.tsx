@@ -66,16 +66,16 @@ export function PerfReadout() {
 
   return (
     <div>
-      <p className="mb-3 font-mono text-[11px] text-faint">live · measured in your browser just now</p>
-      <dl className="divide-y divide-line rounded-lg border border-line" aria-live="off">
-        {m === null ? <div className="px-3 py-6 text-center text-xs text-faint">measuring…</div> : null}
+      <p className="mb-[var(--space-sm)] text-sm text-muted">Live, measured in your browser just now</p>
+      <dl className="set" aria-live="off">
+        {m === null ? <div className="py-6 text-center text-sm text-muted">Measuring…</div> : null}
         {rows.map(([k, v, note]) => (
-          <div key={k} className="flex items-baseline justify-between gap-3 px-3 py-2">
-            <dt className="text-xs">
+          <div key={k} className="flex items-baseline justify-between gap-[var(--space-sm)] py-[var(--space-xs)]">
+            <dt className="text-sm">
               {k}
-              <span className="block text-[10.5px] text-faint">{note}</span>
+              <span className="block text-[0.8125rem] text-muted">{note}</span>
             </dt>
-            <dd className="font-mono text-sm font-medium">{v}</dd>
+            <dd className="m-0 text-sm font-medium tabular-nums">{v}</dd>
           </div>
         ))}
       </dl>

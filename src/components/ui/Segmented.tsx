@@ -30,16 +30,16 @@ export function Segmented<T extends string>({
   return (
     <fieldset className={cn("inline-flex max-w-full", className)}>
       <legend className="sr-only">{label}</legend>
-      <div className="inline-flex max-w-full flex-wrap gap-1 rounded-[10px] border border-line bg-surface-2 p-1">
+      <div className="inline-flex max-w-full flex-wrap gap-[var(--space-3xs)] rounded-[3px] border border-rule bg-paper-2 p-[var(--space-3xs)]">
         {options.map((opt) => {
           const checked = opt.value === value;
           return (
             <label
               key={opt.value}
               className={cn(
-                "relative cursor-pointer rounded-[7px] font-medium transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-1 has-[:focus-visible]:outline-[var(--focus)]",
-                size === "sm" ? "px-2.5 py-1 text-xs" : "px-3 py-1.5 text-sm",
-                checked ? "bg-surface text-fg shadow-sm ring-1 ring-line" : "text-muted hover:text-fg",
+                "relative inline-flex cursor-pointer items-center rounded-[2px] font-medium transition-colors duration-[var(--dur-short)] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-1 has-[:focus-visible]:outline-[var(--color-focus)] active:text-ink-2",
+                size === "sm" ? "min-h-8 px-2.5 text-[0.8125rem]" : "min-h-10 px-3 text-sm",
+                checked ? "bg-ink text-paper" : "text-ink-2 hover:text-ink",
                 opt.disabled && "cursor-not-allowed opacity-40",
               )}
             >

@@ -39,12 +39,7 @@ export function ResumeMenu({ variant = "ghost" }: { variant?: "ghost" | "solid" 
         aria-expanded={open}
         aria-controls={id}
         onClick={() => setOpen((o) => !o)}
-        className={cn(
-          "inline-flex h-9 items-center gap-2 rounded-lg px-3 text-sm font-medium transition-colors",
-          variant === "solid"
-            ? "bg-fg text-bg hover:opacity-90"
-            : "border border-line text-fg hover:border-line-strong",
-        )}
+        className={cn("btn btn--small", variant === "solid" && "btn--primary")}
       >
         Résumé
         <Icon name="download" size={14} />
@@ -52,7 +47,7 @@ export function ResumeMenu({ variant = "ghost" }: { variant?: "ghost" | "solid" 
       <div
         id={id}
         hidden={!open}
-        className="card absolute right-0 z-50 mt-2 w-72 p-1.5 fade-up"
+        className="sheet absolute right-0 z-[100] mt-[var(--space-xs)] w-72 p-[var(--space-xs)] fade-up"
       >
         {site.resumes.map((r) => (
           <a
@@ -61,14 +56,12 @@ export function ResumeMenu({ variant = "ghost" }: { variant?: "ghost" | "solid" 
             target="_blank"
             rel="noopener"
             onClick={() => setOpen(false)}
-            className="flex items-start gap-3 rounded-lg px-3 py-2.5 hover:bg-surface-2"
+            className="flex items-start gap-[var(--space-sm)] rounded-[2px] px-[var(--space-sm)] py-[var(--space-sm)] hover:bg-paper-2 active:bg-paper-3"
           >
-            <span className="mt-0.5 text-accent">
-              <Icon name="arrowUpRight" size={15} />
-            </span>
+            <Icon name="arrowUpRight" size={15} className="mt-[3px] shrink-0 text-muted" />
             <span>
-              <span className="block text-sm font-medium">{r.label}</span>
-              <span className="block text-xs text-faint">{r.detail} · PDF</span>
+              <span className="block text-[0.9375rem] font-medium text-ink">{r.label}</span>
+              <span className="block text-sm text-muted">{r.detail}</span>
             </span>
           </a>
         ))}

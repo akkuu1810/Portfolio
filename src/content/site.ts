@@ -8,7 +8,7 @@ export const site = {
   shortName: "Akanksha",
   initials: "AK",
   title: "Senior Software Engineer",
-  focus: "React.js · Next.js · TypeScript",
+  focus: "React.js, Next.js, TypeScript",
   location: "Ahmedabad, India",
   url: "https://akkuu1810.github.io/Portfolio",
   description:
@@ -22,12 +22,12 @@ export const site = {
   resumes: [
     {
       label: "Frontend résumé",
-      detail: "Senior Software Engineer · React / Next.js",
+      detail: "React and Next.js, PDF",
       href: asset("/resume/Akanksha-Kshatriya-Senior-Frontend.pdf"),
     },
     {
       label: "Full-stack résumé",
-      detail: "Senior Software Engineer · Next.js / Node.js",
+      detail: "Next.js and Node.js, PDF",
       href: asset("/resume/Akanksha-Kshatriya-Senior-Fullstack.pdf"),
     },
   ],

@@ -13,18 +13,17 @@ export function StackMap() {
   return (
     <Section
       id="stack"
-      index="03"
-      eyebrow="Stack"
-      className="cv-auto"
+      className="cv-auto border-t border-rule"
+      head="stacked"
       title="Tools, mapped to where I used them in production."
-      intro="Filter by project to see the stack each one ran on — no skill bars, just usage."
+      intro="Filter by project to see the stack each one ran on: no skill bars, just usage."
     >
-      <div className="mb-6 flex flex-wrap gap-2" role="group" aria-label="Highlight a project's stack">
+      <div className="mb-[var(--space-xl)] flex flex-wrap gap-[var(--space-xs)]" role="group" aria-label="Highlight a project's stack">
         <button
           type="button"
           aria-pressed={focus === null}
           onClick={() => setFocus(null)}
-          className={cn("h-8 rounded-full border px-3 text-xs", focus === null ? "border-fg bg-fg text-bg" : "border-line text-muted hover:text-fg")}
+          className={cn("btn btn--small", focus === null && "bg-ink text-paper hover:bg-ink-2")}
         >
           All
         </button>
@@ -34,38 +33,44 @@ export function StackMap() {
             type="button"
             aria-pressed={focus === p}
             onClick={() => setFocus((f) => (f === p ? null : p))}
-            className={cn("h-8 rounded-full border px-3 text-xs", focus === p ? "border-accent bg-accent-soft text-fg" : "border-line text-muted hover:text-fg")}
+            className={cn("btn btn--small", focus === p && "bg-ink text-paper hover:bg-ink-2")}
           >
             {projectNames[p]}
           </button>
         ))}
       </div>
 
-      <div className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-x-[var(--gap-columns)] gap-y-[var(--space-2xl)] sm:grid-cols-2 lg:grid-cols-3">
         {stack.map((layer) => (
-          <div key={layer.layer} className="bg-bg p-5 sm:p-6">
-            <h3 className="text-sm font-semibold">{layer.layer}</h3>
-            <p className="text-xs text-faint">{layer.blurb}</p>
-            <ul className="mt-4 space-y-2">
+          <div key={layer.layer}>
+            <h3>{layer.layer}</h3>
+            <p className="mt-[var(--space-2xs)] text-sm text-muted">{layer.blurb}</p>
+            <ul className="set mt-[var(--space-md)]">
               {layer.items.map((item) => {
                 const active = focus === null || item.usedIn.includes(focus);
                 return (
                   <li
                     key={item.name}
-                    className={cn("flex items-center justify-between gap-3 transition-opacity duration-300", !active && "opacity-25")}
+                    className={cn(
+                      "flex min-h-11 items-center justify-between gap-[var(--space-sm)] transition-opacity duration-[var(--dur-short)]",
+                      !active && "opacity-30",
+                    )}
                   >
-                    <span className="text-sm">{item.name}</span>
-                    <span className="flex shrink-0 gap-1" aria-label={item.usedIn.length ? `Used in ${item.usedIn.map((p) => projectNames[p]).join(", ")}` : "Used in earlier roles"}>
+                    <span>{item.name}</span>
+                    <span
+                      className="flex shrink-0 gap-[var(--space-2xs)]"
+                      aria-label={item.usedIn.length ? `Used in ${item.usedIn.map((p) => projectNames[p]).join(", ")}` : "Used in earlier roles"}
+                    >
                       {item.usedIn.length === 0 ? (
-                        <span className="font-mono text-[10px] text-faint">earlier roles</span>
+                        <span className="text-[0.8125rem] text-muted">earlier roles</span>
                       ) : (
                         projectIds.map((p) => (
                           <span
                             key={p}
                             title={projectNames[p]}
                             className={cn(
-                              "size-1.5 rounded-full",
-                              item.usedIn.includes(p) ? (focus === p ? "bg-accent" : "bg-fg/70") : "bg-line-strong/60",
+                              "size-2",
+                              item.usedIn.includes(p) ? (focus === p ? "bg-accent" : "bg-ink") : "border border-rule",
                             )}
                           />
                         ))
@@ -78,8 +83,8 @@ export function StackMap() {
           </div>
         ))}
       </div>
-      <p className="mt-3 font-mono text-[11px] text-faint">
-        dots = {projectIds.map((p) => projectNames[p]).join(" · ")}
+      <p className="mt-[var(--space-xl)] text-sm text-muted">
+        The squares, left to right: {projectIds.map((p) => projectNames[p]).join(", ")}.
       </p>
     </Section>
   );

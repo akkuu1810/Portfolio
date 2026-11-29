@@ -129,7 +129,7 @@ function DeviceScreen({ step, provider }: { step: AuthStep; provider: Provider }
     case "consent":
       return (
         <div className="space-y-3 rounded-lg border border-line bg-bg p-3">
-          <p className="font-mono text-[10px] text-faint">{provider.toLowerCase()}.com/oauth/authorize</p>
+          <p className="text-[11px] text-muted">{provider.toLowerCase()}.com/oauth/authorize</p>
           <p className="text-sm font-medium">Authorize ONVIX demo app?</p>
           <p className="text-[11px] text-muted">Shares your name, email and profile picture.</p>
           <PrimaryButton>Authorize</PrimaryButton>
@@ -153,10 +153,10 @@ function DeviceScreen({ step, provider }: { step: AuthStep; provider: Provider }
     case "inbox":
       return (
         <div className="space-y-2 rounded-lg border border-line bg-bg p-3">
-          <p className="font-mono text-[10px] text-faint">inbox · now</p>
+          <p className="text-[11px] text-muted">Inbox, just now</p>
           <p className="text-sm font-medium">Reset your password</p>
           <p className="text-[11px] text-muted">Click the link below to choose a new password. It expires soon.</p>
-          <p className="text-xs text-accent underline">Reset password →</p>
+          <p className="text-xs font-medium text-ink underline decoration-accent">Reset password</p>
         </div>
       );
     case "new-password":
@@ -174,7 +174,7 @@ function DeviceScreen({ step, provider }: { step: AuthStep; provider: Provider }
             <Icon name="check" size={22} />
           </span>
           <p className="text-sm font-medium">Signed in</p>
-          <p className="font-mono text-[10px] text-faint">cookie: session · httpOnly · secure</p>
+          <p className="text-[11px] text-muted">Cookie set: session, httpOnly, secure</p>
         </div>
       );
     case "dashboard":
@@ -240,16 +240,16 @@ export function AuthFlowSimulator() {
 
   return (
     <DemoFrame
-      title="onvix — auth flow simulator"
+      title="ONVIX auth flow simulator"
       hint="Pick a method, then step through it or press play"
       toolbar={
-        <span className="font-mono text-[11px] text-faint">
-          step {current + 1}/{steps.length}
+        <span className="text-[0.8125rem] tabular-nums text-muted">
+          Step {current + 1} of {steps.length}
         </span>
       }
     >
       {/* Controls */}
-      <div className="flex flex-wrap items-center gap-3 border-b border-line px-4 py-3 sm:px-6">
+      <div className="flex flex-wrap items-center gap-3 border-b border-rule px-4 py-3 sm:px-6">
         <Segmented
           label="Sign-in method"
           size="sm"
@@ -257,7 +257,7 @@ export function AuthFlowSimulator() {
           options={methods}
           onChange={(m) => reset(() => setMethod(m))}
         />
-        <label className={cn("flex items-center gap-2 text-xs", !supportsTwoFactor(method) && "opacity-40")}>
+        <label className={cn("flex items-center gap-2 text-sm", !supportsTwoFactor(method) && "cursor-not-allowed opacity-40")}>
           <input
             type="checkbox"
             className="size-4 accent-[var(--accent)]"
@@ -280,11 +280,11 @@ export function AuthFlowSimulator() {
 
       <div className="grid gap-0 md:grid-cols-[minmax(0,300px)_1fr]">
         {/* Device */}
-        <div className="bg-grid flex items-start justify-center border-b border-line p-5 md:border-r md:border-b-0 sm:p-6">
-          <div className="w-full max-w-[260px] rounded-[22px] border border-line-strong bg-surface p-2 shadow-card">
+        <div className="bg-grid flex items-start justify-center border-b border-rule p-5 md:border-r md:border-b-0 sm:p-6">
+          <div className="w-full max-w-[260px] rounded-[22px] border border-ink/40 bg-paper-hi p-2">
             <div className="rounded-[16px] border border-line bg-bg-elev p-4">
               <div className="mb-4 flex items-center gap-2">
-                <span className="grid size-6 place-items-center rounded-md bg-fg font-mono text-[9px] text-bg">ON</span>
+                <span className="grid size-6 place-items-center rounded-[2px] bg-ink text-[11px] font-medium text-paper">ON</span>
                 <span className="text-xs font-medium">Sign in</span>
                 <Icon name="lock" size={12} className="ml-auto text-faint" />
               </div>
@@ -310,13 +310,13 @@ export function AuthFlowSimulator() {
                     }}
                     aria-current={state === "current" ? "step" : undefined}
                     className={cn(
-                      "flex w-full gap-3 rounded-lg px-3 py-2 text-left transition-colors",
-                      state === "current" ? "bg-surface-2" : "hover:bg-surface-2/60",
+                      "flex w-full gap-3 rounded-[2px] px-3 py-2 text-left transition-colors duration-[var(--dur-short)] active:bg-paper-3",
+                      state === "current" ? "bg-paper-2" : "hover:bg-paper-2",
                     )}
                   >
                     <span
                       className={cn(
-                        "mt-0.5 grid size-5 shrink-0 place-items-center rounded-full border font-mono text-[10px]",
+                        "mt-0.5 grid size-5 shrink-0 place-items-center rounded-full border text-[11px] tabular-nums",
                         state === "todo" && "border-line text-faint",
                       )}
                       style={
@@ -330,7 +330,7 @@ export function AuthFlowSimulator() {
                     <span className="min-w-0">
                       <span className="flex flex-wrap items-baseline gap-x-2">
                         <span className={cn("text-sm", state === "todo" ? "text-muted" : "font-medium")}>{s.title}</span>
-                        <span className="font-mono text-[10px] text-faint">{s.actor}</span>
+                        <span className="text-[11px] text-muted">{s.actor}</span>
                       </span>
                       {state === "current" ? <span className="mt-1 block text-xs text-muted">{s.detail}</span> : null}
                     </span>
@@ -340,13 +340,13 @@ export function AuthFlowSimulator() {
             })}
           </ol>
 
-          <div className="border-t border-line bg-bg px-4 py-3 font-mono text-[11px] sm:px-5" aria-label="Request log">
-            <p className="mb-1.5 text-faint">network · illustrative</p>
+          <div className="border-t border-rule bg-paper-2 px-4 py-3 font-mono text-[0.8125rem] sm:px-5" aria-label="Request log">
+            <p className="mb-1.5 font-sans text-[0.8125rem] text-muted">Network (illustrative)</p>
             <div className="min-h-[58px] space-y-1">
-              {requests.length === 0 ? <p className="text-faint">— no requests yet —</p> : null}
+              {requests.length === 0 ? <p className="font-sans text-muted">No requests yet</p> : null}
               {requests.map((s) => (
                 <p key={s.id} className="flex min-w-0 gap-2 fade-up">
-                  <span className="w-9 shrink-0 text-accent">{s.request!.method}</span>
+                  <span className="w-9 shrink-0 font-medium text-ink">{s.request!.method}</span>
                   <span className="min-w-0 truncate text-muted">{s.request!.path}</span>
                   <span className={cn("ml-auto shrink-0", s.request!.status < 300 ? "text-ok" : "text-warn")}>
                     {s.request!.status}
@@ -356,12 +356,12 @@ export function AuthFlowSimulator() {
             </div>
           </div>
 
-          <div className="flex items-center gap-2 border-t border-line px-4 py-3 sm:px-5">
+          <div className="flex items-center gap-2 border-t border-rule px-4 py-3 sm:px-5">
             <button
               type="button"
               onClick={() => setIndex((i) => Math.max(0, Math.min(i, steps.length - 1) - 1))}
               disabled={current === 0}
-              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-line px-3 text-xs disabled:opacity-40"
+              className="inline-flex h-9 items-center gap-1.5 rounded-[2px] border border-ink/40 px-3 text-sm hover:bg-paper-2 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-40"
             >
               <Icon name="back" size={13} /> Back
             </button>
@@ -369,7 +369,7 @@ export function AuthFlowSimulator() {
               type="button"
               onClick={() => setIndex((i) => Math.min(steps.length - 1, Math.min(i, steps.length - 1) + 1))}
               disabled={done}
-              className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-fg px-3 text-xs font-medium text-bg disabled:opacity-40"
+              className="inline-flex h-9 items-center gap-1.5 rounded-[2px] bg-ink px-3 text-sm font-medium text-paper hover:bg-ink-2 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-40"
             >
               Next <Icon name="arrowRight" size={13} />
             </button>
@@ -380,14 +380,14 @@ export function AuthFlowSimulator() {
                 setPlaying((p) => !p);
               }}
               aria-pressed={playing}
-              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-line px-3 text-xs"
+              className="inline-flex h-9 items-center gap-1.5 rounded-[2px] border border-ink/40 px-3 text-sm hover:bg-paper-2 active:translate-y-px"
             >
               <Icon name={playing ? "pause" : "play"} size={13} /> {playing ? "Pause" : "Play"}
             </button>
             <button
               type="button"
               onClick={() => reset(() => undefined)}
-              className="ml-auto inline-flex h-8 items-center gap-1.5 rounded-lg px-2 text-xs text-muted hover:text-fg"
+              className="ml-auto inline-flex h-9 items-center gap-1.5 rounded-[2px] px-2 text-sm text-ink-2 hover:text-ink active:translate-y-px"
             >
               <Icon name="reset" size={13} /> Restart
             </button>

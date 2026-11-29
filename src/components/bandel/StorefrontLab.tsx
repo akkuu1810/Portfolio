@@ -9,25 +9,25 @@ import { cn } from "@/lib/cn";
 type LabTheme = "light" | "dark";
 type Viewport = "mobile" | "tablet" | "desktop";
 
-/** Theme tokens — the same shape a ThemeContext + SCSS variable map would expose. */
+/** Theme tokens: the same shape a ThemeContext + SCSS variable map would expose. Values live in globals.css. */
 const tokens: Record<LabTheme, CSSProperties> = {
   light: {
-    "--s-bg": "#ffffff",
-    "--s-surface": "#f4f5f7",
-    "--s-text": "#16181d",
-    "--s-muted": "#5a606b",
-    "--s-border": "#dde0e5",
-    "--s-brand": "#c2410c",
-    "--s-brand-ink": "#ffffff",
+    "--s-bg": "var(--demo-light-bg)",
+    "--s-surface": "var(--demo-light-surface)",
+    "--s-text": "var(--demo-light-text)",
+    "--s-muted": "var(--demo-light-muted)",
+    "--s-border": "var(--demo-light-border)",
+    "--s-brand": "var(--demo-light-brand)",
+    "--s-brand-ink": "var(--demo-light-brand-ink)",
   } as CSSProperties,
   dark: {
-    "--s-bg": "#101318",
-    "--s-surface": "#181c23",
-    "--s-text": "#eef0f3",
-    "--s-muted": "#a2a9b4",
-    "--s-border": "#2a303a",
-    "--s-brand": "#fb923c",
-    "--s-brand-ink": "#16181d",
+    "--s-bg": "var(--demo-dark-bg)",
+    "--s-surface": "var(--demo-dark-surface)",
+    "--s-text": "var(--demo-dark-text)",
+    "--s-muted": "var(--demo-dark-muted)",
+    "--s-border": "var(--demo-dark-border)",
+    "--s-brand": "var(--demo-dark-brand)",
+    "--s-brand-ink": "var(--demo-dark-brand-ink)",
   } as CSSProperties,
 };
 
@@ -92,7 +92,7 @@ export function StorefrontLab() {
     showOrder ? (
       <span
         aria-hidden
-        className="pointer-events-none absolute -top-2 -left-2 z-10 grid size-5 place-items-center rounded-full bg-[var(--accent)] font-mono text-[9px] font-bold text-[var(--accent-ink)]"
+        className="pointer-events-none absolute -top-2 -left-2 z-10 grid size-5 place-items-center rounded-full bg-[var(--accent)] text-[11px] font-semibold tabular-nums text-[var(--accent-ink)]"
       >
         {order}
       </span>
@@ -107,11 +107,11 @@ export function StorefrontLab() {
 
   return (
     <DemoFrame
-      title="bandel — accessibility & theming lab"
+      title="Bandel accessibility and theming lab"
       hint="Switch theme and viewport, then press Tab inside the store"
       bodyClassName="bg-grid"
     >
-      <div className="flex flex-wrap items-center gap-3 border-b border-line bg-surface px-4 py-3 sm:px-5">
+      <div className="flex flex-wrap items-center gap-3 border-b border-rule bg-paper-hi px-4 py-3 sm:px-5">
         <Segmented label="Store theme" size="sm" value={theme} onChange={setTheme} options={[{ value: "light", label: "Light" }, { value: "dark", label: "Dark" }]} />
         <Segmented
           label="Viewport"
@@ -125,7 +125,7 @@ export function StorefrontLab() {
           ]}
           className="hidden sm:inline-flex"
         />
-        <label className="flex items-center gap-2 text-xs">
+        <label className="flex items-center gap-2 text-sm">
           <input type="checkbox" className="size-4 accent-[var(--accent)]" checked={showOrder} onChange={(e) => setShowOrder(e.target.checked)} />
           Show focus order
         </label>
@@ -133,13 +133,13 @@ export function StorefrontLab() {
 
       <div className="px-3 py-5 sm:px-6 sm:py-8">
         <div
-          className="mx-auto max-w-full overflow-hidden rounded-xl border shadow-card transition-[width] duration-500 ease-out [container-type:inline-size]"
+          className="mx-auto max-w-full overflow-hidden rounded-[6px] border [container-type:inline-size]"
           style={{ ...tokens[theme], width: widths[viewport], background: "var(--s-bg)", color: "var(--s-text)", borderColor: "var(--s-border)" }}
           onFocus={onFocus}
         >
           {/* Store header */}
           <div className="flex items-center gap-3 border-b px-4 py-3" style={{ borderColor: "var(--s-border)" }}>
-            <span className="text-sm font-bold tracking-tight">PARTS·CO</span>
+            <span className="text-sm font-bold tracking-tight">PartsCo</span>
             <div className="relative ml-auto min-w-0 flex-1 @[480px]:max-w-[240px]">
               {badge(1)}
               <input
@@ -147,7 +147,7 @@ export function StorefrontLab() {
                 aria-label="Search parts by name or part number"
                 placeholder="Search parts…"
                 className={cn("h-8 w-full rounded-md border bg-transparent px-2.5 text-xs placeholder:text-[var(--s-muted)]", ring)}
-                style={{ borderColor: "var(--s-border)" }}
+                style={{ borderColor: "var(--s-muted)" }}
               />
             </div>
             <div className="relative">
@@ -197,7 +197,7 @@ export function StorefrontLab() {
                 </span>
                 <div className="flex min-w-0 flex-1 flex-col">
                   <p className="text-[13px] leading-tight font-semibold">{p.name}</p>
-                  <p className="mt-0.5 font-mono text-[10px]" style={{ color: "var(--s-muted)" }}>
+                  <p className="mt-0.5 font-mono text-[11px]" style={{ color: "var(--s-muted)" }}>
                     {p.part}
                   </p>
                   <div className="mt-2 flex items-center justify-between gap-2">
@@ -222,11 +222,11 @@ export function StorefrontLab() {
         </div>
 
         {/* Screen reader readout */}
-        <div className="mx-auto mt-4 flex max-w-[620px] items-center gap-3 rounded-lg border border-line bg-surface px-3 py-2.5">
-          <Icon name="keyboard" size={16} className="shrink-0 text-accent" />
-          <p className="min-w-0 flex-1 font-mono text-[11px] text-muted">
-            <span className="text-faint">screen reader › </span>
-            <span className="text-fg">{spoken}</span>
+        <div className="mx-auto mt-4 flex max-w-[620px] items-center gap-3 rounded-[2px] border border-rule bg-paper-hi px-3 py-2.5">
+          <Icon name="keyboard" size={16} className="shrink-0 text-muted" />
+          <p className="min-w-0 flex-1 text-sm text-ink-2">
+            <span className="text-muted">Screen reader says: </span>
+            <span className="text-ink">{spoken}</span>
           </p>
         </div>
         <p className="sr-only" aria-live="polite">
